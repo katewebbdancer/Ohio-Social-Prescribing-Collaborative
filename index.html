@@ -2207,7 +2207,7 @@
      ══════════════════════════════════════════════════════════════ -->
 <script>
 (function () {
-  var VITAMINS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTPJ-IiFrA04oWcNkpfvhzRvHgnnu-wjPP6zZKDv3J3JuvMrscSiWhqE54zBbdbFlgvVc15IHoSMBG9/pub?gid=156876077&single=true&output=csv";
+  var VITAMINS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRjYzCwOkIwJ_MfVgkLUgkk4vCIUt9oUoyYTyATPoyy820Y95pHWI2bDhR6Z12u68LdWEjYBTNjiADB/pub?gid=156876077&single=true&output=csv";
 
   var CATS = {
     "arts & culture":      { cls:"arts",      icon:"🎨", badge:"#E8F0E8|#2D5016" },
@@ -2351,7 +2351,8 @@
       desc: col("Description of Services"), who: col("Population Served"),
       register: col("How to Register"), cost: col("Cost to attend"),
       access: col("Relevant Accessibility Information"), transport: col("Known Transportation Options"),
-      website: col("Website"), address: col("Address for Asset Map Pin")
+      website: col("Website"), address: col("Address for Asset Map Pin"),
+      area: col("Calendar Area")
     };
     if (C.name < 0 || C.date < 0) throw new Error("Sheet is missing an Event Name or Event Date column.");
 
@@ -2360,6 +2361,10 @@
       function g(k) { return C[k] >= 0 ? (r[C[k]] || "").trim() : ""; }
       var name = g("name");
       if (!name) return;
+      // This page is the Cleveland calendar. Rows marked for another area
+      // (Akron/Canton, Youngstown) are skipped; blank rows still show.
+      var area = g("area").toLowerCase();
+      if (area && area.indexOf("cleveland") < 0) return;
       var ev = {
         id: "sheet-" + (n++), name: name, org: g("org"), category: g("category"),
         desc: g("desc"), who: g("who"), register: g("register"), cost: g("cost"),
